@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeRub — Daily Competitor Winner Research — 2026-06-22</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 16px 80px;
+    background: #faf8f3;
+    color: #2c2a26;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header.page {
+    padding: 48px 0 24px;
+    border-bottom: 2px solid #e7e1d4;
+    margin-bottom: 32px;
+  }
+  header.page h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  header.page .sub { color: #6e6a60; font-size: 15px; margin: 2px 0; }
+  header.page .scope {
+    margin-top: 16px; padding: 14px 16px; background: #fff;
+    border: 1px solid #ece6d8; border-radius: 12px; font-size: 14px; color: #595549;
+  }
+  /* Table of contents */
+  .toc {
+    background: #fff; border: 1px solid #ece6d8; border-radius: 16px;
+    padding: 20px 24px; margin-bottom: 36px;
+    box-shadow: 0 2px 10px rgba(60,50,30,0.04);
+  }
+  .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: #8a8576; margin: 0 0 12px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { margin: 7px 0; }
+  .toc a { color: #2c2a26; text-decoration: none; font-weight: 600; }
+  .toc a:hover { color: #b8923f; }
+  .toc .meta { color: #8a8576; font-weight: 400; font-size: 13px; }
+  /* Ad card */
+  .card {
+    background: #fff; border-radius: 16px; padding: 28px;
+    margin-bottom: 36px; box-shadow: 0 3px 16px rgba(60,50,30,0.06);
+    border: 1px solid #efe9db;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .brand-pill {
+    background: #2c2a26; color: #faf8f3; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; padding: 6px 12px; border-radius: 999px;
+  }
+  .verdict-pill {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .v-scaling { background: #e3f5e9; color: #1d7a3e; }
+  .v-proven { background: #ece2f7; color: #6b3fa0; }
+  .v-wound { background: #fbeed2; color: #9a6b15; }
+  .card h3 { font-size: 23px; margin: 4px 0 4px; letter-spacing: -0.3px; }
+  .card .angle-tag { color: #8a8576; font-size: 14px; margin: 0 0 18px; }
+  /* Stats row */
+  .stats {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: #ece6d8; border-radius: 12px; overflow: hidden; margin: 0 0 22px;
+  }
+  .stats .cell { background: #f7f3ea; padding: 14px 10px; text-align: center; }
+  .stats .num { font-size: 18px; font-weight: 800; color: #2c2a26; display: block; }
+  .stats .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: #9a9484; margin-top: 4px; display: block; }
+  /* Video */
+  video { width: 100%; max-width: 360px; border-radius: 12px; background: #000; display: block; margin: 0 auto 22px; }
+  /* Hook */
+  blockquote.hook {
+    margin: 0 0 20px; padding: 14px 20px; border-left: 4px solid #c4a558;
+    background: #f9f5ec; border-radius: 0 8px 8px 0; font-size: 17px; font-style: italic; color: #4a463c;
+  }
+  /* Transcript */
+  .tscript-label, .section-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #8a8576;
+    font-weight: 700; margin: 24px 0 8px;
+  }
+  .transcript {
+    background: #f9f5ec; border: 1px solid #efe6d2; border-radius: 10px;
+    padding: 16px 18px; max-height: 120px; overflow-y: auto; font-size: 14px;
+    color: #4a463c; transition: max-height 0.35s ease;
+  }
+  .transcript:hover { max-height: 600px; }
+  /* Analysis dl */
+  dl.analysis { display: grid; grid-template-columns: 160px 1fr; gap: 0; margin: 8px 0 0; }
+  dl.analysis dt {
+    font-weight: 700; font-size: 13px; color: #8a7d55; padding: 9px 12px 9px 0;
+    border-top: 1px solid #f0eada;
+  }
+  dl.analysis dd {
+    margin: 0; padding: 9px 0; font-size: 14px; border-top: 1px solid #f0eada; color: #3d3a32;
+  }
+  /* Variables */
+  ul.vars { list-style: none; padding: 0; margin: 6px 0 0; }
+  ul.vars li { padding: 8px 0 8px 22px; position: relative; font-size: 14px; border-bottom: 1px dashed #efe9db; }
+  ul.vars li:before { content: "▸"; position: absolute; left: 0; color: #c4a558; }
+  ul.vars b { color: #2c2a26; }
+  a.lp { font-size: 13px; color: #b8923f; }
+  /* Synthesis */
+  .synthesis {
+    background: #2c2a26; color: #f3ede0; border-radius: 18px; padding: 36px 32px; margin-top: 56px;
+  }
+  .synthesis h2 { color: #fff; font-size: 24px; margin: 0 0 6px; letter-spacing: -0.3px; }
+  .synthesis .syn-sub { color: #b6ad98; font-size: 14px; margin: 0 0 28px; }
+  .synthesis section { margin-bottom: 30px; }
+  .synthesis h3 { font-size: 17px; color: #c4a558; margin: 0 0 12px; border-bottom: 1px solid #423f38; padding-bottom: 8px; }
+  .synthesis ul { margin: 0; padding-left: 20px; }
+  .synthesis li { margin: 8px 0; color: #ded6c4; font-size: 14.5px; }
+  .synthesis li b, .synthesis p b { color: #f3ede0; }
+  .synthesis em { color: #c4a558; font-style: normal; font-weight: 600; }
+  .synthesis p { color: #ded6c4; font-size: 14.5px; }
+  .hookbank li { font-style: italic; }
+  .hookbank .attr { font-style: normal; display: block; font-size: 12.5px; margin-top: 2px; color: #9a927e; }
+  .pathbox { background: #34312b; border: 1px solid #423f38; border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+  .pathbox b { color: #c4a558; }
+  .footer { text-align: center; color: #9a9484; font-size: 12px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <h1>LeRub — Daily Competitor Winner Research</h1>
+  <p class="sub"><strong>Date:</strong> 2026-06-22 &nbsp;·&nbsp; <strong>Folder:</strong> 13958 (LeRub – Benchmarks)</p>
+  <p class="sub"><strong>Brand:</strong> LeRub — premium sunscreen &amp; skin-repair, luxury feel &nbsp;·&nbsp; <strong>Phase:</strong> Active optimization → scaling</p>
+  <div class="scope">
+    <strong>Scope note:</strong> 5 proven winners selected by total impressions + runtime across 3 direct competitors
+    (Grown Alchemist, Supergoop, Ultra Violette), balanced ≥1 per brand. All analysis is transcript-based, not ad-copy based.
+    Scaling-radar backup checked — top rank jump was +145 (below the +200 swap threshold), so historic impression-winners were retained.
+    All 5 picks currently carry a <em>Wound down</em> verdict: proven category-winners that ran 32–55 days and are worth studying.
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>Today's 5 Winners</h2>
+  <ol>
+    <li><a href="#ad1">Grown Alchemist — "Athlete's skin reset"</a> <span class="meta">· 230,812 impressions · 55d run</span></li>
+    <li><a href="#ad2">Grown Alchemist — "Winter barrier defense"</a> <span class="meta">· 89,586 impressions · 40d run</span></li>
+    <li><a href="#ad3">Supergoop — "Winter SPF moisturizer pick"</a> <span class="meta">· 20 variants · 33d run</span></li>
+    <li><a href="#ad4">Supergoop — "Unseen cult sunscreen"</a> <span class="meta">· 16 variants · 32d run</span></li>
+    <li><a href="#ad5">Ultra Violette — "Half-face SPF test"</a> <span class="meta">· 10,057 impressions · 34d run</span></li>
+    <li><a href="#synthesis">▸ Cross-brand synthesis</a></li>
+  </ol>
+</nav>
+
+<!-- ===================== AD 1 ===================== -->
+<article class="card" id="ad1">
+  <div class="tags">
+    <span class="brand-pill">Grown Alchemist · Direct Competitor</span>
+    <span class="verdict-pill v-wound">Historic winner — wound down</span>
+  </div>
+  <h3>Athlete's skin reset</h3>
+  <p class="angle-tag">Problem: training-damaged body skin · Persona: active, grooming-conscious 25–40</p>
+  <div class="stats">
+    <div class="cell"><span class="num">230,812</span><span class="lbl">Total impressions</span></div>
+    <div class="cell"><span class="num">3</span><span class="lbl">Ad variants</span></div>
+    <div class="cell"><span class="num">55 days</span><span class="lbl">Longest run</span></div>
+    <div class="cell"><span class="num">Mar–May '26</span><span class="lbl">Date range</span></div>
+    <div class="cell"><span class="num">29,560</span><span class="lbl">Sample reach</span></div>
+  </div>
+  <video controls preload="metadata" poster="https://medias.trendtrack.io/thumbnails/facebook/1382618283908133.jpg">
+    <source src="https://medias.trendtrack.io/video/facebook/1382618283908133.mp4" type="video/mp4">
+  </video>
+
+  <div class="tscript-label">Hook</div>
+  <blockquote class="hook">"Between sweat, friction, constant shaving and time outdoors, my skin can get uneven, dull, dehydrated."</blockquote>
+
+  <div class="tscript-label">Full transcript</div>
+  <div class="transcript">Between sweat, friction, constant shaving and time outdoors, my skin can get uneven, dull, dehydrated. Showering is my reset. I've been using the Grown Alchemist Resurfacing Body Wash daily. It's gently exfoliating but never harsh. After that, I use the Resurfacing Body Lotion. It absorbs quickly, no greasiness, I started noticing fewer blemishes and no more ingrown hairs. Training puts my skin through a lot, but Grown Alchemist Resurfacing Body Cleanser and Body Lotion supports my skin to look and feel great every day.</div>
+
+  <div class="section-label">Evolut analysis</div>
+  <dl class="analysis">
+    <dt>Awareness stage</dt><dd><strong>Solution Aware</strong> — opens on a felt problem with no product in mind, then names a specific routine as the answer (bridges toward Product Aware).</dd>
+    <dt>Angle</dt><dd><strong>Problem:</strong> sweat / friction / shaving / sun leave body skin uneven, dull, with ingrowns &amp; blemishes. <strong>Persona:</strong> athletic, grooming-aware adults whose face routine is handled but body is neglected.</dd>
+    <dt>Avatar</dt><dd>25–40, trains seriously (running/gym/endurance), male-leaning given the endurance-runner endorsement; currently buys basic drugstore body wash; HHI ~£50–90k; follows fitness/wellness creators; values performance + clean, non-harsh formulas.</dd>
+    <dt>Core desire</dt><dd>Smooth, even, healthy body skin that keeps up with training — to look as good as they perform.</dd>
+    <dt>Core pain</dt><dd>Breakouts, ingrown hairs and dullness on the body from constant sweat and shaving.</dd>
+    <dt>Format</dt><dd>UGC talking-head testimonial, ~30–40s.</dd>
+  </dl>
+
+  <div class="section-label">Variables to swipe</div>
+  <ul class="vars">
+    <li><b>Hook formula:</b> "Between [stacked daily aggressors], my [body area] gets [3 negative adjectives]" — pile up friction points before the product appears.</li>
+    <li><b>Money shot:</b> shower-to-smooth-skin reset; lotion absorbing with "no greasiness."</li>
+    <li><b>Named mechanism:</b> two-step "Resurfacing Body Wash → Resurfacing Body Lotion," sold on outcomes ("fewer blemishes," "no more ingrown hairs").</li>
+    <li><b>Pacing:</b> aggressors → "showering is my reset" → product 1 → product 2 → result timeline → athlete endorsement.</li>
+    <li><b>Authenticity markers:</b> first-person daily habit, "I started noticing," real athlete (endurance runner William Goodge) as credibility.</li>
+    <li><b>Anti-competitor framing:</b> "gently exfoliating but <em>never harsh</em>" — positions against scrubs/acids.</li>
+    <li><b>Bankable language:</b> "Showering is my reset." · "no more ingrown hairs."</li>
+  </ul>
+  <p><a class="lp" href="https://grownalchemist.com/en-gb/pages/resurfacing-range" target="_blank">↗ Landing page: Resurfacing Body range</a></p>
+</article>
+
+<!-- ===================== AD 2 ===================== -->
+<article class="card" id="ad2">
+  <div class="tags">
+    <span class="brand-pill">Grown Alchemist · Direct Competitor</span>
+    <span class="verdict-pill v-wound">Historic winner — wound down</span>
+  </div>
+  <h3>Winter barrier defense</h3>
+  <p class="angle-tag">Problem: winter-weakened skin barrier · Persona: ingredient-literate skincare women 28–45</p>
+  <div class="stats">
+    <div class="cell"><span class="num">89,586</span><span class="lbl">Total impressions</span></div>
+    <div class="cell"><span class="num">5</span><span class="lbl">Ad variants</span></div>
+    <div class="cell"><span class="num">40 days</span><span class="lbl">Longest run</span></div>
+    <div class="cell"><span class="num">Feb–Mar '26</span><span class="lbl">Date range</span></div>
+    <div class="cell"><span class="num">17,063</span><span class="lbl">Sample reach</span></div>
+  </div>
+  <video controls preload="metadata" poster="https://medias.trendtrack.io/thumbnails/facebook/1196249225653064.jpg">
+    <source src="https://medias.trendtrack.io/video/facebook/1196249225653064.mp4" type="video/mp4">
+  </video>
+
+  <div class="tscript-label">Hook</div>
+  <blockquote class="hook">"This winter has left my skin dry, dull, and sensitive."</blockquote>
+
+  <div class="tscript-label">Full transcript</div>
+  <div class="transcript">This winter has left my skin dry, dull, and sensitive. So I've slimperfied my routine and focused on products that actually deliver. The Hydra Restore Day Cream is 94% naturally hydrating with hyaluronic acid to lock in moisture, instantly leaving my skin smooth and nourished. Going in with the Vira Skin Defense Primer, this product is no joke. It's bioactive, strengthening the skin barrier by 18% in just 12 hours. So what does that mean? This product will literally defend and protect your skin against environmental stress. Together, these two products bring back hydration that lasts all day.</div>
+
+  <div class="section-label">Evolut analysis</div>
+  <dl class="analysis">
+    <dt>Awareness stage</dt><dd><strong>Solution → Product Aware</strong> — names the seasonal problem, then sells two specific named products with spec'd mechanisms.</dd>
+    <dt>Angle</dt><dd><strong>Problem:</strong> winter leaves skin dry, dull, sensitive and the barrier weakened. <strong>Persona:</strong> skincare-engaged women who distrust products that "don't deliver."</dd>
+    <dt>Avatar</dt><dd>28–45 women, ingredient-literate (know hyaluronic acid &amp; "barrier"), buy mid-prestige skincare; HHI ~£40–80k; follow skinfluencers; persuaded by percentages and efficacy claims.</dd>
+    <dt>Core desire</dt><dd>Restored, all-day hydration plus a primed, protected, smooth base through winter.</dd>
+    <dt>Core pain</dt><dd>Tight, dull, reactive winter skin — and wasted money on products that underdeliver.</dd>
+    <dt>Format</dt><dd>UGC talking-head with product demo, ~40–50s.</dd>
+  </dl>
+
+  <div class="section-label">Variables to swipe</div>
+  <ul class="vars">
+    <li><b>Hook formula:</b> "This [season] has left my skin [3 negatives]" — seasonal-problem cold open.</li>
+    <li><b>Money shot:</b> primer application → smooth, glowing "instantly" skin.</li>
+    <li><b>Named mechanism:</b> "Hydra Restore Day Cream — <em>94%</em> naturally hydrating, hyaluronic acid" + "Vira Skin Defense Primer — strengthens the barrier by <em>18% in 12 hours</em>, bioactive."</li>
+    <li><b>Pacing:</b> seasonal problem → "products that actually deliver" → product 1 + % claim → product 2 + mechanism → "so what does that mean?" payoff → combined result.</li>
+    <li><b>Authenticity markers:</b> casual coinage ("slimperfied"), "this product is no joke," personal routine.</li>
+    <li><b>Anti-competitor framing:</b> "products that <em>actually</em> deliver" — implies rivals don't.</li>
+    <li><b>Bankable language:</b> "strengthening the skin barrier by 18% in just 12 hours." · "this product is no joke."</li>
+  </ul>
+  <p><a class="lp" href="https://grownalchemist.com/en-gb/products/skin-defense-primer-50ml" target="_blank">↗ Landing page: Skin Defense Primer</a></p>
+</article>
+
+<!-- ===================== AD 3 ===================== -->
+<article class="card" id="ad3">
+  <div class="tags">
+    <span class="brand-pill">Supergoop · Direct Competitor</span>
+    <span class="verdict-pill v-wound">Historic winner — wound down</span>
+  </div>
+  <h3>Winter SPF moisturizer pick</h3>
+  <p class="angle-tag">Problem: dropping SPF in winter · Persona: year-round SPF-conscious women (US)</p>
+  <div class="stats">
+    <div class="cell"><span class="num">data n/a</span><span class="lbl">Total impressions</span></div>
+    <div class="cell"><span class="num">20</span><span class="lbl">Ad variants</span></div>
+    <div class="cell"><span class="num">33 days</span><span class="lbl">Longest run</span></div>
+    <div class="cell"><span class="num">Jan–Feb '26</span><span class="lbl">Date range</span></div>
+    <div class="cell"><span class="num">data n/a</span><span class="lbl">Sample reach</span></div>
+  </div>
+  <video controls preload="metadata" poster="https://medias.trendtrack.io/thumbnails/facebook/875142824926524.jpg">
+    <source src="https://medias.trendtrack.io/video/facebook/875142824926524.mp4" type="video/mp4">
+  </video>
+
+  <div class="tscript-label">Hook</div>
+  <blockquote class="hook">"Here's what SPF moisturizer you need in your winter skincare routine."</blockquote>
+
+  <div class="tscript-label">Full transcript</div>
+  <div class="transcript">here's what spf moisturizer you need in your winter skincare routine dry skin needs super screen intensely hydrates and nourishes and also is supercharged with spf 40 protection if you're oily try triple prep which weightlessly hydrates and helps support the skin's moisture barrier and also has spf 40 protection so what's your pick</div>
+
+  <div class="section-label">Evolut analysis</div>
+  <dl class="analysis">
+    <dt>Awareness stage</dt><dd><strong>Solution → Product Aware</strong> — assumes the viewer already wants an SPF moisturizer and segments them straight into named products by skin type.</dd>
+    <dt>Angle</dt><dd><strong>Problem:</strong> winter dryness while still needing daily SPF — people wrongly drop sunscreen in winter. <strong>Persona:</strong> sun-protection-educated women who own multiple SPFs.</dd>
+    <dt>Avatar</dt><dd>25–40 US women, Sephora-tier prestige buyers, HHI ~$60–120k, TikTok/IG skincare consumers, want multitasking products that solve two jobs at once.</dd>
+    <dt>Core desire</dt><dd>Hydrated winter skin without giving up daily sun protection — one product that does both.</dd>
+    <dt>Core pain</dt><dd>Winter dryness, and confusion over which SPF moisturizer fits dry vs oily skin.</dd>
+    <dt>Format</dt><dd>UGC educational / mini-listicle talking head, ~20–30s (short).</dd>
+  </dl>
+
+  <div class="section-label">Variables to swipe</div>
+  <ul class="vars">
+    <li><b>Hook formula:</b> "Here's what [product] you need in your [season] routine" — prescriptive listicle opener.</li>
+    <li><b>Money shot:</b> two product textures shown side-by-side, sorted by skin type.</li>
+    <li><b>Named mechanism:</b> "Superscreen — <em>SPF 40</em>, intensely hydrates" (dry skin) vs "Triple Prep — <em>SPF 40</em>, weightless, supports moisture barrier" (oily skin).</li>
+    <li><b>Pacing:</b> prescriptive hook → dry-skin pick → oily-skin pick → "so what's your pick?" engagement close.</li>
+    <li><b>Authenticity markers:</b> conversational, choose-your-own-adventure framing.</li>
+    <li><b>Anti-competitor framing:</b> implicit — keep SPF on in winter (vs seasonal-only sunscreen habits).</li>
+    <li><b>Bankable language:</b> "supercharged with SPF 40 protection." · "so what's your pick?"</li>
+  </ul>
+  <p><a class="lp" href="https://supergoop.com/collections/sunscreen-lotion-moisturizer" target="_blank">↗ Landing page: Sunscreen moisturizers</a></p>
+</article>
+
+<!-- ===================== AD 4 ===================== -->
+<article class="card" id="ad4">
+  <div class="tags">
+    <span class="brand-pill">Supergoop · Direct Competitor</span>
+    <span class="verdict-pill v-wound">Historic winner — wound down</span>
+  </div>
+  <h3>Unseen cult sunscreen</h3>
+  <p class="angle-tag">Problem: sticky SPF ruins makeup · Persona: beauty-led women who hate the feel of sunscreen</p>
+  <div class="stats">
+    <div class="cell"><span class="num">data n/a</span><span class="lbl">Total impressions</span></div>
+    <div class="cell"><span class="num">16</span><span class="lbl">Ad variants</span></div>
+    <div class="cell"><span class="num">32 days</span><span class="lbl">Longest run</span></div>
+    <div class="cell"><span class="num">Jul–Aug '25</span><span class="lbl">Date range</span></div>
+    <div class="cell"><span class="num">data n/a</span><span class="lbl">Sample reach</span></div>
+  </div>
+  <video controls preload="metadata" poster="https://medias.trendtrack.io/thumbnails/facebook/2234639136987896.jpg">
+    <source src="https://medias.trendtrack.io/video/facebook/2234639136987896.mp4" type="video/mp4">
+  </video>
+
+  <div class="tscript-label">Hook</div>
+  <blockquote class="hook">"The unseen sunscreen — this is newer to me and I'm obsessed with this."</blockquote>
+
+  <div class="tscript-label">Full transcript</div>
+  <div class="transcript">the unseen sunscreen this is newer to me and i'm obsessed with this it's clear and it leaves like this velvety so not sticky so smooth finish so this is a great option for face this brand has a cult following if you haven't already tried it this is the time</div>
+
+  <div class="section-label">Evolut analysis</div>
+  <dl class="analysis">
+    <dt>Awareness stage</dt><dd><strong>Product Aware</strong> — names a specific hero product and pushes it with texture proof + social proof ("cult following").</dd>
+    <dt>Angle</dt><dd><strong>Problem:</strong> sunscreens feel sticky/greasy and wreck makeup. <strong>Persona:</strong> beauty-first women who wear SPF under makeup.</dd>
+    <dt>Avatar</dt><dd>24–38 women, makeup/beauty enthusiasts, prestige buyers, follow beauty creators, FOMO-driven by "cult"/viral status; want SPF that disappears and doubles as primer.</dd>
+    <dt>Core desire</dt><dd>An invisible, velvety SPF that feels like nothing and works as a primer.</dd>
+    <dt>Core pain</dt><dd>Sticky, greasy, white-cast sunscreen that ruins the makeup base.</dd>
+    <dt>Format</dt><dd>UGC influencer "faves" talking head (partner content), ~20–30s.</dd>
+  </dl>
+
+  <div class="section-label">Variables to swipe</div>
+  <ul class="vars">
+    <li><b>Hook formula:</b> "[Hero product] — this is newer to me and I'm obsessed" — discovery + obsession opener.</li>
+    <li><b>Money shot:</b> clear application, velvety no-white-cast finish on the face.</li>
+    <li><b>Named mechanism:</b> "Unseen Sunscreen" sold on texture — "clear," "velvety," "smooth," "not sticky."</li>
+    <li><b>Pacing:</b> name product → personal discovery → texture payoff → social proof ("cult following") → urgency ("this is the time").</li>
+    <li><b>Authenticity markers:</b> "#supergooppartner," "newer to me," "I'm obsessed" — creator-fave framing.</li>
+    <li><b>Anti-competitor framing:</b> "not sticky" — direct jab at greasy sunscreens.</li>
+    <li><b>Bankable language:</b> "this brand has a cult following." · "it's clear and it leaves this velvety, smooth finish."</li>
+  </ul>
+  <p><a class="lp" href="https://supergoop.com/collections/all" target="_blank">↗ Landing page: Supergoop collection</a></p>
+</article>
+
+<!-- ===================== AD 5 ===================== -->
+<article class="card" id="ad5">
+  <div class="tags">
+    <span class="brand-pill">Ultra Violette · Direct Competitor</span>
+    <span class="verdict-pill v-wound">Historic winner — wound down</span>
+  </div>
+  <h3>Half-face SPF test</h3>
+  <p class="angle-tag">Problem: too many base products / hype skepticism · Persona: makeup-first women who want to simplify</p>
+  <div class="stats">
+    <div class="cell"><span class="num">10,057</span><span class="lbl">Total impressions</span></div>
+    <div class="cell"><span class="num">6</span><span class="lbl">Ad variants</span></div>
+    <div class="cell"><span class="num">34 days</span><span class="lbl">Longest run</span></div>
+    <div class="cell"><span class="num">May–Jun '26</span><span class="lbl">Date range</span></div>
+    <div class="cell"><span class="num">598k</span><span class="lbl">Advertiser 30d reach</span></div>
+  </div>
+  <video controls preload="metadata" poster="https://medias.trendtrack.io/thumbnails/facebook/1677858776683923.jpg">
+    <source src="https://medias.trendtrack.io/video/facebook/1677858776683923.mp4" type="video/mp4">
+  </video>
+
+  <div class="tscript-label">Hook</div>
+  <blockquote class="hook">"What is in this? It's insane. I put this viral SPF to the test."</blockquote>
+
+  <div class="tscript-label">Full transcript</div>
+  <div class="transcript">What is in this? It's insane. I put this viral SPF to the test. The ultraviolet supreme screen sunscreen is a three-in-one. Prep, prime and protect. I applied it to only half my face and the results speak for themselves. I'm literally obsessed. I think that I found a new replacement for my primer and my moisturizer.</div>
+
+  <div class="section-label">Evolut analysis</div>
+  <dl class="analysis">
+    <dt>Awareness stage</dt><dd><strong>Solution → Product Aware</strong> — a demonstration/proof play for a product they've heard is "viral" but haven't been sold on.</dd>
+    <dt>Angle</dt><dd><strong>Problem:</strong> too many base steps + doubt that a hyped 3-in-1 actually works. <strong>Persona:</strong> makeup-wearing women who want to collapse primer + moisturizer + SPF into one.</dd>
+    <dt>Avatar</dt><dd>22–35 women, makeup-first, value time-saving multitaskers, prestige-curious, TikTok-driven ("viral"), AU/global; chase a dewy base with fewer products.</dd>
+    <dt>Core desire</dt><dd>One step that preps, primes and protects — fewer products, dewy skin, less time.</dd>
+    <dt>Core pain</dt><dd>Too many steps, midday makeup fade, and skepticism that viral products live up to the hype.</dd>
+    <dt>Format</dt><dd>UGC demonstration / half-face test talking head, ~25–35s.</dd>
+  </dl>
+
+  <div class="section-label">Variables to swipe</div>
+  <ul class="vars">
+    <li><b>Hook formula:</b> "What is in this? It's insane. I put this viral [product] to the test" — curiosity + skepticism-test opener.</li>
+    <li><b>Money shot:</b> literal half-face split — treated vs untreated side, visible difference.</li>
+    <li><b>Named mechanism:</b> "Supreme Screen — <em>three-in-one: prep, prime, protect</em>," SPF 50.</li>
+    <li><b>Pacing:</b> shock question → "put it to the test" setup → half-face proof → personal verdict → "replacement for my primer and moisturizer."</li>
+    <li><b>Authenticity markers:</b> real-time test, "the results speak for themselves," "I'm literally obsessed."</li>
+    <li><b>Anti-competitor framing:</b> "a new replacement for my primer and my moisturizer" — explicitly displaces other categories/brands.</li>
+    <li><b>Bankable language:</b> "I put this viral SPF to the test." · "a new replacement for my primer and my moisturizer."</li>
+  </ul>
+  <p><a class="lp" href="https://ultraviolette.com.au/collections/best-selling-sunscreen" target="_blank">↗ Landing page: Best-selling sunscreen</a></p>
+</article>
+
+<!-- ===================== SYNTHESIS ===================== -->
+<section class="synthesis" id="synthesis">
+  <h2>Cross-brand synthesis</h2>
+  <p class="syn-sub">Patterns, gaps and entry paths from today's 5 winners — 2026-06-22</p>
+
+  <section>
+    <h3>📊 Pattern of the day</h3>
+    <ul>
+      <li><b>Seasonal-problem cold open.</b> Both Grown Alchemist's winter primer ("This winter has left my skin…", 89,586 imp) and Supergoop's winter moisturizer ("…in your winter skincare routine") justify the product by naming a season's damage first.</li>
+      <li><b>Spec'd named mechanism.</b> 3/5 lead on a hard-numbered mechanism — GA primer ("18% in 12 hours," "94%"), Supergoop ("SPF 40"), UV ("3-in-1 SPF 50"). Vague benefit claims are absent from the winners.</li>
+      <li><b>Multitasking / replacement positioning.</b> 3/5 sell "one product does several jobs" — UV ("replaces primer + moisturizer"), Supergoop Unseen ("acts as primer"), Supergoop winter (SPF + moisturizer in one).</li>
+      <li><b>UGC creator-fave testimonial.</b> 5/5 are first-person UGC talking heads; not a single VSL, founder story or static cracked the impression cut.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🗺 Angle landscape — current map</h3>
+    <ul>
+      <li><b>Most-attacked Problem:</b> seasonal / environmental skin damage (winter dryness, sweat &amp; sun) — 3/5.</li>
+      <li><b>Most-attacked Persona:</b> skincare-engaged women 25–45 — 4/5 (only the GA athlete ad skews male/active).</li>
+      <li><b>Most-used Format:</b> UGC talking-head testimonial — 5/5.</li>
+      <li><b>Most-used Awareness Stage:</b> Solution/Product Aware — 4–5/5. <em>Empty:</em> Unaware (no "you don't realise this is happening" play) and Most Aware (no urgency/offer-led closer made the winners pool).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>🎯 White space opportunity</h3>
+    <ul>
+      <li><b>Unaware × invisible cumulative sun damage × authority/mini-VSL × premium women 30–45.</b> Every winner is Solution/Product-Aware UGC on visible seasonal dryness; none runs an Unaware "the damage you can't see is aging you" angle — the natural home for a sunscreen + <em>skin-repair</em> brand like LeRub.</li>
+      <li><b>Most Aware × luxury "reason to buy now" closer.</b> Zero winners are urgency/offer-led — Supergoop's sale scripts exist but didn't scale on impressions. A premium, ritual-framed closer is unclaimed.</li>
+      <li><b>Active-male premium <em>facial</em> SPF × Problem Aware × UGC.</b> GA's 230,812-impression athlete ad proves active 25–40 buyers convert on body skin-repair — but no competitor runs the face/SPF version for that audience.</li>
+      <li><b>"Luxury feel" × sensory/ritual × Product Aware.</b> Competitors win on function (barrier %, SPF number, no white cast); none owns the premium <em>sensorial</em> experience LeRub's positioning is built for.</li>
+    </ul>
+  </section>
+
+  <section class="hookbank">
+    <h3>🪝 Hooks worth banking</h3>
+    <ul>
+      <li>"Between sweat, friction, constant shaving and time outdoors, my skin can get uneven, dull, dehydrated."<span class="attr">Grown Alchemist · 230,812 impressions</span></li>
+      <li>"This winter has left my skin dry, dull, and sensitive."<span class="attr">Grown Alchemist · 89,586 impressions</span></li>
+      <li>"Here's what SPF moisturizer you need in your winter skincare routine."<span class="attr">Supergoop · impressions n/a (20 variants, 33d run)</span></li>
+      <li>"The unseen sunscreen — this is newer to me and I'm obsessed… it's clear and it leaves this velvety, smooth finish."<span class="attr">Supergoop · impressions n/a (16 variants, 32d run)</span></li>
+      <li>"What is in this? It's insane. I put this viral SPF to the test."<span class="attr">Ultra Violette · 10,057 impressions</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>⚡ If I launched tomorrow</h3>
+    <p><b>Angle:</b> invisible, cumulative sun damage quietly aging skin that "already wears SPF" (Problem) × premium-leaning women 30–45 (Persona). &nbsp;<b>Awareness:</b> Unaware → Problem Aware (reframe a risk they underestimate). &nbsp;<b>Format:</b> authority / mini-VSL (dermatologist or founder), 60–90s. &nbsp;<b>Hook concept:</b> "You're wearing sunscreen — and it's still aging you. Here's the part nobody reapplies." &nbsp;<b>Why:</b> all five competitor winners are Solution/Product-Aware UGC on seasonal dryness, leaving the Unaware "invisible damage" fear — the one angle that justifies a premium protect-<em>and</em>-repair system — completely open.</p>
+  </section>
+
+  <section>
+    <h3>🧭 Positioning signal</h3>
+    <div class="pathbox"><b>Path A — Luxury barrier-repair SPF (protect + repair in one ritual).</b> Opportunity: fuses the two most-proven angles (spec'd barrier mechanism + SPF multitasking). Risk: mechanism claims are crowded; LeRub must out-premium on sensory and brand, not specs.</div>
+    <div class="pathbox"><b>Path B — "Invisible damage" Unaware education.</b> Opportunity: entirely unclaimed by these 3 winners; high-converting fear/anti-aging angle. Risk: needs authority/clinical proof to be credible and a longer-form creative.</div>
+    <div class="pathbox"><b>Path C — Active / performance premium skin (sweat + sun).</b> Opportunity: GA's 230k-impression athlete ad proves demand; nobody owns the facial-SPF version for premium active buyers. Risk: narrower TAM and a possible pull away from luxury positioning.</div>
+  </section>
+
+  <p class="footer">Generated from TrendTrack brandtracker transcripts + scan_ad (impressions, runtime, reach, verdict). Reach-trajectory was unavailable at scan time and is reported as such rather than inferred. Analysis is transcript-based per the BetterAds framework (Angle = Problem + Persona).</p>
+</section>
+
+</div>
+</body>
+</html>
